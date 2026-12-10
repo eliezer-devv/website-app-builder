@@ -206,6 +206,15 @@
       needed for Google account sign-in. Leave unchecked if not needed.
     </p>
 
+    <label class="check-row" for="showDiagnosticMenu">
+      <input id="showDiagnosticMenu" type="checkbox" checked>
+      <span>Show diagnostic menu in the built app</span>
+    </label>
+    <p class="hint">
+      When enabled, the app includes the top-right menu for viewing, saving,
+      and clearing diagnostic logs. Leave unchecked to hide the menu.
+    </p>
+
     <button id="buildButton" type="submit">Build APK</button>
   </form>
 
@@ -519,6 +528,7 @@
               package_name: packageName,
               icon_path: iconPath,
               allowed_hosts: allowedHosts.join(","),
+              show_diagnostic_menu: document.getElementById("showDiagnosticMenu").checked,
               request_id: runId
             }
           })

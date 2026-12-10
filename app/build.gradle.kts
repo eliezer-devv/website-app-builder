@@ -8,6 +8,11 @@ val configuredPackage = appConfig.getProperty("package_name", "com.example.websi
 val configuredAppName = appConfig.getProperty("app_name", "Website App").trim()
 val configuredHomeUrl = appConfig.getProperty("home_url", "https://example.com/").trim()
 val configuredAllowedHosts = appConfig.getProperty("allowed_hosts", "").trim()
+val configuredShowDiagnosticMenu = appConfig
+    .getProperty("show_diagnostic_menu", "true")
+    .trim()
+    .toBooleanStrictOrNull()
+    ?: error("show_diagnostic_menu must be true or false")
 
 plugins {
     id("com.android.application")
@@ -34,6 +39,12 @@ android {
             "String",
             "ALLOWED_HOSTS",
             "\"${configuredAllowedHosts.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+        )
+
+        buildConfigField(
+            "boolean",
+            "SHOW_DIAGNOSTIC_MENU",
+            configuredShowDiagnosticMenu.toString()
         )
 
         resValue(

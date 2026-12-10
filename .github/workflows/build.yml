@@ -23,6 +23,11 @@ on:
         description: "Optional additional allowed hostnames, comma-separated"
         required: false
         type: string
+      show_diagnostic_menu:
+        description: "Include the in-app diagnostic menu"
+        required: false
+        type: boolean
+        default: true
       request_id:
         description: "Unique build ID"
         required: true
@@ -59,6 +64,7 @@ jobs:
           PACKAGE_NAME: ${{ inputs.package_name }}
           ICON_PATH: ${{ inputs.icon_path }}
           ALLOWED_HOSTS_INPUT: ${{ inputs.allowed_hosts }}
+          SHOW_DIAGNOSTIC_MENU: ${{ inputs.show_diagnostic_menu }}
           REQUEST_ID: ${{ inputs.request_id }}
         run: |
           set -euo pipefail
@@ -123,12 +129,19 @@ jobs:
               hosts.add(host)
 
           configured_hosts = ",".join(sorted(hosts))
+          show_diagnostic_menu = os.environ.get(
+              "SHOW_DIAGNOSTIC_MENU", "true"
+          ).strip().lower()
+
+          if show_diagnostic_menu not in ("true", "false"):
+              raise SystemExit("Invalid diagnostic menu setting")
 
           with open("app-config.properties", "w", encoding="utf-8") as config:
               config.write("package_name=" + package + "\n")
               config.write("app_name=" + name.replace("\n", " ") + "\n")
               config.write("home_url=" + url + "\n")
               config.write("allowed_hosts=" + configured_hosts + "\n")
+              config.write("show_diagnostic_menu=" + show_diagnostic_menu + "\n")
 
           print("Additional allowed hostnames:", len(hosts))
           for host in sorted(hosts):

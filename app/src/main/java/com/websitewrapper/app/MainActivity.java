@@ -264,7 +264,7 @@ private Intent pendingContentPickerIntent;
 screenFrame.addView(rootLayout, new FrameLayout.LayoutParams(
         FrameLayout.LayoutParams.MATCH_PARENT,
         FrameLayout.LayoutParams.MATCH_PARENT));
-addDiagnosticMenuButton();
+if (BuildConfig.SHOW_DIAGNOSTIC_MENU) addDiagnosticMenuButton();
 setContentView(screenFrame);
     }
 
@@ -1284,7 +1284,7 @@ private void cleanupCameraOutput() {
 screenFrame.addView(messageView, new FrameLayout.LayoutParams(
         FrameLayout.LayoutParams.MATCH_PARENT,
         FrameLayout.LayoutParams.MATCH_PARENT));
-addDiagnosticMenuButton();
+if (BuildConfig.SHOW_DIAGNOSTIC_MENU) addDiagnosticMenuButton();
 setContentView(screenFrame);
     }
 
